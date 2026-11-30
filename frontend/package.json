@@ -12,7 +12,8 @@
     "test": "vitest run",
     "preview": "vite preview",
     "api:generate": "node scripts/api-types.mjs",
-    "api:check": "node scripts/api-types.mjs --check"
+    "api:check": "node scripts/api-types.mjs --check",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -42,6 +43,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^24.19.2",

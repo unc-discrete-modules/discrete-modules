@@ -64,3 +64,6 @@ Generation exports the schema using the locked backend environment into a
 temporary file; no running server, database, or SSO credentials are needed.
 Commit the generated types after backend contract changes. CI checks that they
 are current. Do not edit `src/api/schema.d.ts` by hand.
+## Browser tests
+
+Start a dedicated seeded stack from the repository root with `docker compose -p discrete-e2e up -d --build`. From `frontend/`, run `npm ci`, `npx playwright install chromium`, and `npm run test:e2e`. Use `npm run test:e2e -- --headed` to watch the browser and `npx playwright show-report` to inspect results. The suite uses demo sign-in and saves quiz attempts in the test database. When finished, remove the dedicated stack and its database with `docker compose -p discrete-e2e down --volumes`.
