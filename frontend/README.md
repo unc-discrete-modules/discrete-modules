@@ -40,9 +40,16 @@ All pages can be found in `frontend/src/pages`, while components are stored in `
 
 - Landing Page: `/`
 - Login: `/login`
-- Module Overviews: `/modules/:moduleId`
-- Quizzes:`/modules/:moduleId/quiz/:quizId`
+- Admin Home: `/admin`
+- Module Start: `/modules/:moduleId`
+  - Module Editing: `/edit-module/:moduleId`
 - Lessons: `/modules/:moduleId/lessons/:lessonId`
+  - Lesson Creation: `/edit-module/:moduleId/create-lesson`
+  - Lesson Editing: `/edit-module/:moduleId/edit-lesson/:lessonId`
+- Quizzes:`/modules/:moduleId/quiz/:quizId`
+  - Quiz Creation: `/edit-module/:moduleId/create-quiz`
+  - Quiz Editing: `/edit-module/:moduleId/edit-quiz/:quizId`
+- FAQ: `/faq`
 
 ## API client
 
@@ -51,7 +58,7 @@ requests. Read functions accept an optional `AbortSignal`. For submissions, pass
 `submitQuiz(quizId, submission, { csrfToken: user.csrf_token, signal })` using
 the signed-in user from `useAuth()`; `signal` is optional.
 
-Types are generated from FastAPI's OpenAPI schema. You *must* regenerate the API client after 
+Types are generated from FastAPI's OpenAPI schema. You _must_ regenerate the API client after
 making changes to the backend API.
 
 ```sh
