@@ -40,9 +40,16 @@ All pages can be found in `frontend/src/pages`, while components are stored in `
 
 - Landing Page: `/`
 - Login: `/login`
-- Module Overviews: `/modules/:moduleId`
-- Quizzes:`/modules/:moduleId/quiz/:quizId`
+- Admin Home: `/admin`
+- Module Start: `/modules/:moduleId`
+  - Module Editing: `/edit-module/:moduleId`
 - Lessons: `/modules/:moduleId/lessons/:lessonId`
+  - Lesson Creation: `/edit-module/:moduleId/create-lesson`
+  - Lesson Editing: `/edit-module/:moduleId/edit-lesson/:lessonId`
+- Quizzes:`/modules/:moduleId/quiz/:quizId`
+  - Quiz Creation: `/edit-module/:moduleId/create-quiz`
+  - Quiz Editing: `/edit-module/:moduleId/edit-quiz/:quizId`
+- FAQ: `/faq`
 
 ## API client
 
@@ -51,7 +58,7 @@ requests. Read functions accept an optional `AbortSignal`. For submissions, pass
 `submitQuiz(quizId, submission, { csrfToken: user.csrf_token, signal })` using
 the signed-in user from `useAuth()`; `signal` is optional.
 
-Types are generated from FastAPI's OpenAPI schema. You *must* regenerate the API client after 
+Types are generated from FastAPI's OpenAPI schema. You _must_ regenerate the API client after
 making changes to the backend API.
 
 ```sh
@@ -64,6 +71,7 @@ Generation exports the schema using the locked backend environment into a
 temporary file; no running server, database, or SSO credentials are needed.
 Commit the generated types after backend contract changes. CI checks that they
 are current. Do not edit `src/api/schema.d.ts` by hand.
+
 ## Browser tests
 
 Start a dedicated seeded stack from the repository root with `docker compose -p discrete-e2e up -d --build`. From `frontend/`, run `npm ci`, `npx playwright install chromium`, and `npm run test:e2e`. Use `npm run test:e2e -- --headed` to watch the browser and `npx playwright show-report` to inspect results. The suite uses demo sign-in and saves quiz attempts in the test database. When finished, remove the dedicated stack and its database with `docker compose -p discrete-e2e down --volumes`.
