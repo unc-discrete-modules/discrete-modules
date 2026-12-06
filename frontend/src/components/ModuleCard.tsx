@@ -1,13 +1,11 @@
 /** Card displayed on dashboard/home page that includes module number and progress. */
 import { Progress } from './ui/progress'
 import { Card, CardContent } from './ui/card'
-import { Label } from './ui/label'
 import type { ModuleSummary } from '@/types/types'
 import { Badge } from './ui/badge'
 import { Link } from 'react-router-dom'
 import { useModule } from '@/hooks/use-modules'
 import { useProgress } from '@/context/progress-context-value'
-import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip'
 
 type ModuleCardProps = {
   module: ModuleSummary
@@ -51,16 +49,9 @@ export default function ModuleCard({ module }: ModuleCardProps) {
             <span className="text-sm text-muted-foreground">No lessons</span>
           ) : (
             <>
-              <Tooltip>
-                <TooltipTrigger>
-                  <Label className="shrink-0 text-sm text-muted-foreground">
-                    Progress
-                  </Label>
-                </TooltipTrigger>
-                <TooltipContent className="bg-muted-navy font-semibold *:last:invisible">
-                  You have completed {percentage}% of this module.
-                </TooltipContent>
-              </Tooltip>
+              <span className="shrink-0 text-sm text-muted-foreground">
+                Progress
+              </span>
 
               <Progress
                 value={percentage ?? 0}
@@ -85,7 +76,6 @@ export default function ModuleCard({ module }: ModuleCardProps) {
 
   return (
     <Link
-      aria-label={`Module ${module.display_order + 1}: ${module.title}`}
       to={
         firstLessonId !== undefined
           ? `/modules/${module.id}/lessons/${firstLessonId}`
