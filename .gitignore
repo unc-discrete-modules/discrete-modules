@@ -317,3 +317,5 @@ pyrightconfig.json
 keys/
 
 .DS_Store
+frontend/playwright-report/
+frontend/test-results/
