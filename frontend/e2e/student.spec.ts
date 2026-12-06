@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 async function signIn(page: Page) {
   await page.goto('/')
   await page.getByRole('button', { name: 'Sign in as demo user' }).click()
+  await page.getByRole('button', { name: "Let's get started!" }).click()
   await expect(page.getByText('Module 9: Proofs')).toBeVisible()
 }
 
@@ -26,6 +27,7 @@ test('protected lesson returns after sign-in and is inaccessible after sign-out'
   await expect(page).toHaveURL(/\/login\?return_to=/)
   await page.getByRole('button', { name: 'Sign in as demo user' }).click()
   await expect(page).toHaveURL(lessonUrl)
+  await page.getByRole('button', { name: "Let's get started!" }).click()
   await page.getByRole('button', { name: 'Sign out' }).click()
   await page.goto(lessonUrl)
   await expect(page).toHaveURL(/\/login/)
@@ -115,7 +117,10 @@ test('quiz validates, grades and persists feedback', async ({ page }) => {
   await expect(page.getByText('Model answer').first()).toBeVisible()
   await page.reload()
   await page.getByText(/Past attempts/).click()
-  await page.getByRole('button', { name: 'Review feedback' }).click()
+  await page
+    .getByRole('button', { name: /Review feedback for attempt on/ })
+    .first()
+    .click()
   await expect(
     page.getByText('Score: 5 of 6 auto-graded questions correct'),
   ).toBeVisible()

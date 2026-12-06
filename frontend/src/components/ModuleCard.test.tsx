@@ -44,10 +44,9 @@ describe('ModuleCard', () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole('link')).toHaveAttribute(
-      'href',
-      '/modules/8/lessons/23',
-    )
+    expect(
+      screen.getByRole('link', { name: 'Module 1: Sets' }),
+    ).toHaveAttribute('href', '/modules/8/lessons/23')
     expect(screen.queryByText('No lessons available.')).not.toBeInTheDocument()
   })
 

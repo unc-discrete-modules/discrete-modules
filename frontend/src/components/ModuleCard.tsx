@@ -85,6 +85,7 @@ export default function ModuleCard({ module }: ModuleCardProps) {
 
   return (
     <Link
+      aria-label={`Module ${module.display_order + 1}: ${module.title}`}
       to={
         firstLessonId !== undefined
           ? `/modules/${module.id}/lessons/${firstLessonId}`
